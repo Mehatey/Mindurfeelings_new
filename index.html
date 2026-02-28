@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link href="./style.css" rel="stylesheet">
+  <!-- SweetAlert2 CSS  for pop up box-->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!--to save canvas-->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+
+
+
+
+  <title>Mind Your Feelings</title>
+</head>
+
+<body>
+
+  <!-- Page 1 -->
+  <div class="page-container" id="pageHome">
+    <img src="./images/home.jpg" alt="Mind Your Feelings - Page 1" class="page-img">
+  
+    <div class="homeLottie">
+    <lottie-player
+      src="./lottie/home.json"
+      background="transparent"
+      speed="1"
+      loop
+      autoplay
+    ></lottie-player>
+  </div>
+  
+    <!-- Button positioned somewhere on the image -->
+    <button class="hotspot" style="top: 86%; left: 17%;" onclick="showPage('pageHome', 'pageEnglish'); clearStorage()"></button>
+    <button class="hotspot" style="top: 86%; left: 53%;" onclick="showPage('pageHome', 'pageSpanish'); clearStorage()"></button>
+  </div>
+
+  <!-- English page 2 -->
+  <div id="pageEnglish" class="page-container d-none">
+    <img src="./images/english/english-page2.jpg" class="page-img">
+
+    <!-- This is where the 6 diff hotspots (button clickables will go for page 2) -->
+    <button class="hotspotpage2" style="top:25%; left:15%;"   onclick="setEmotion('amusement'); showPage('pageEnglish', 'pageEnglish3_happy')"></button>
+    <!-- So right here youd add the line above but debug it with the "style" positioning to find right section-->
+    <button class="hotspotpage2" style="top:47%; left:15%;" onclick="setEmotion('fear');       showPage('pageEnglish', 'pageEnglish3_fear')"></button>
+    <button class="hotspotpage2" style="top:70%; left:15%;" onclick="setEmotion('content');    showPage('pageEnglish', 'pageEnglish3_content')"></button>
+    <button class="hotspotpage2" style="top:25%; left:51%;" onclick="setEmotion('suprise');    showPage('pageEnglish', 'pageEnglish3_surprise')"></button>
+    <button class="hotspotpage2" style="top:47%; left:51%;" onclick="setEmotion('sad');        showPage('pageEnglish', 'pageEnglish3_sadness')"></button>
+    <button class="hotspotpage2" style="top:70%; left:51%;" onclick="setEmotion('anger');      showPage('pageEnglish', 'pageEnglish3_anger')"></button>
+
+  </div>
+
+
+
+<!-- ~~~~~~~~~~~~ English Page 3  ~~~~~~~~~~~~~~~~~~~ -->
+             <!-- English Page 3 happy-->
+  <div id="pageEnglish3_happy" class="page-container d-none">
+    <img src="./images/english/englishpage3_happy.jpg" class="page-img">
+    <!-- Go back-->
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageEnglish3_happy', 'pageEnglish')"></button>
+    <!-- Accept-->
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageEnglish3_happy', 'pageEnglish4_canvas')"></button>
+  </div>
+
+            <!-- English Page 3 fear-->
+<div id="pageEnglish3_fear" class="page-container d-none">
+    <img src="./images/english/englishpage3_fear.jpg" class="page-img">
+    <!-- Go back-->
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageEnglish3_fear', 'pageEnglish')"></button>
+    <!-- Accept-->
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageEnglish3_fear', 'pageEnglish4_canvas')"></button>
+  </div>
+            <!-- English Page 3 surprise-->
+  <div id="pageEnglish3_surprise" class="page-container d-none">
+    <img src="./images/english/englishpage3_surprise.jpg" class="page-img">
+    <!-- Go back-->
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageEnglish3_surprise', 'pageEnglish')"></button>
+    <!-- Accept-->
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageEnglish3_surprise', 'pageEnglish4_canvas')"></button>
+  </div>
+
+              <!-- English Page 3 sad-->
+<div id="pageEnglish3_sadness" class="page-container d-none">
+    <img src="./images/english/englishpage3_sad.jpg" class="page-img">
+    <!-- Go back-->
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageEnglish3_sadness', 'pageEnglish')"></button>
+    <!-- Accept-->
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageEnglish3_sadness', 'pageEnglish4_canvas')"></button>
+  </div>
+
+                <!-- English Page 3 content-->
+<div id="pageEnglish3_content" class="page-container d-none">
+    <img src="./images/english/englishpage3_content.jpg" class="page-img">
+    <!-- Go back-->
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageEnglish3_content', 'pageEnglish')"></button>
+    <!-- Accept-->
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageEnglish3_content', 'pageEnglish4_canvas')"></button>
+  </div>
+
+                  <!-- English Page 3 anger-->
+<div id="pageEnglish3_anger" class="page-container d-none">
+    <img src="./images/english/englishpage3_anger.jpg" class="page-img">
+    <!-- Go back-->
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageEnglish3_anger', 'pageEnglish')"></button>
+    <!-- Accept-->
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageEnglish3_anger', 'pageEnglish4_canvas')"></button>
+  </div>
+
+
+  <!-- English Page 4 canvas-->
+
+  <div id="pageEnglish4_canvas" class="page-container d-none">
+    <img src="./images/english/englishpage4_canvas.jpg" class="page-img">
+
+    <!-- drawing area -->
+    <div id="bodyWrap"
+        style="position:absolute; left:100px; top:565px; width:830px; height:1140px; z-index:5; background: white;">
+      <!-- base body image -->
+      <img id="bodyImg" src="./images/body.png"
+          style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
+      <!-- canvas we actually draw on -->
+      <canvas id="draw"
+              style="position:absolute; inset:0; width:100%; height:100%;"></canvas>
+    </div>
+
+    <!-- color buttons on the right (adjust top/left % to match your art) -->
+  <button class="color-dot" data-color="#c62828" data-color-key="red"       style="top:570px; right:68px;"></button>
+  <button class="color-dot" data-color="#f57c00" data-color-key="orange"    style="top:729px; right:68px;"></button>
+  <button class="color-dot" data-color="#fbc02d" data-color-key="yellow"    style="top:888px; right:68px;"></button>
+  <button class="color-dot" data-color="#7cb342" data-color-key="green"     style="top:1049px; right:68px;"></button>
+  <button class="color-dot" data-color="#4fc3f7" data-color-key="lightBlue" style="top:1205px; right:68px;"></button>
+  <button class="color-dot" data-color="#3949ab" data-color-key="deepBlue"  style="top:1365px; right:68px;"></button>
+  <button class="color-dot" data-color="#7e57c2" data-color-key="purple"    style="top:1525px; right:68px;"></button>
+  <button class="color-dot" data-color="#db33af" data-color-key="magenta"   style="top:1683px; right:68px;"></button>
+
+
+  <!-- Clear drawing -->
+<button
+  class="hotspotBorrar"
+  style="top:90.5%; left:13%; width:28%; height:6.5%;"
+  onclick="clearDrawing()"
+></button>
+    <!-- Accept (save + go home) -->
+    <button
+      class="hotspotpage4"
+      style="top:90.5%; left:46.5%; width:28%; height:6.5%"
+      onclick="saveAndGo()"
+      >
+    </button>
+  </div>
+
+
+  <div id="pageenglishsendtobrain" class="page-container d-none">
+    <img src="./images/english/englishsendtobrainpage.jpg" class="page-img">
+
+    <img class="tableBannerBrain feelings-drawing1" alt="Your feeling drawing">
+
+
+    <div class="white-cover-box"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <!-- GO BACK (left button) -->
+<button
+  class="hotspotNav"
+  style="top:90.5%; left:10%; width:340px; height:126px;"
+  onclick="showPage('pageenglishsendtobrain', 'pageEnglish4_canvas')"
+></button>
+
+<!-- SEND TO BRAIN (right button) -->
+<button
+  class="hotspotNav"
+  style="top:90.5%; left:46%; width:550px; height:126px;"
+  onclick="sendToBrainThenLookUp('en')"
+></button>
+  </div>
+
+  <!-- NEW: English Look Up page -->
+<div id="pageEnglish_lookUp" class="page-container d-none">
+  <img src="./images/english/englishlookup.jpg" class="page-img">
+  
+  <div class="lookUpArrow">
+  <lottie-player
+    src="./lottie/arrow.json"
+    background="transparent"
+    speed="1"
+    loop
+    autoplay
+  ></lottie-player>
+</div>
+
+  <!-- CONTINUE hotspot (invisible) -->
+  <button
+    class="hotspotContinue"
+    style="top:88.5%; left:33%; width:34%; height:7.5%;"
+    onclick="continueAfterLookUp('en')"
+  ></button>
+</div>
+
+  <!-- English page 5 happy-->
+  <div id="pageEnglish5_happy" class="page-container d-none">
+    <img src="./images/english/englishpage5_happy1.png" class="page-img">
+
+    <div class="white-cover-box"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing" alt="Your feeling drawing">
+
+
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;" onclick="savePage5(); showPage('pageEnglish5_happy', 'pageEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageEnglish5_happy', 'finalEnglish');finalFinish()"></button>
+  
+  <!-- Sad page 5-->
+  </div>
+
+    <div id="pageEnglish5_sad" class="page-container d-none">
+    <img src="./images/english/englishpage5_sad1.png" class="page-img">
+
+    <div class="white-cover-box"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing" alt="Your feeling drawing">
+
+
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;" onclick="savePage5(); showPage('pageEnglish5_sad', 'pageEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageEnglish5_sad', 'finalEnglish'); finalFinish()"></button>
+  </div>
+
+
+
+  <!-- English page 5 surprise-->
+
+    <div id="pageEnglish5_suprise" class="page-container d-none">
+    <img src="./images/english/englishpage5_surprise1.png" class="page-img">
+
+    <div class="white-cover-box"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing" alt="Your feeling drawing">
+
+
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;" onclick="savePage5(); showPage('pageEnglish5_suprise', 'pageEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageEnglish5_suprise', 'finalEnglish'); finalFinish()"></button>
+  </div>
+  <!-- English page 5 fear-->
+
+<div id="pageEnglish5_fear" class="page-container d-none">
+    <img src="./images/english/englishpage5_fear1.png" class="page-img">
+
+    <div class="white-cover-box"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing" alt="Your feeling drawing">
+
+
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;" onclick="savePage5(); showPage('pageEnglish5_fear', 'pageEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageEnglish5_fear', 'finalEnglish'); finalFinish()"></button>
+  </div>
+  <!-- English page 5 anger-->
+<div id="pageEnglish5_anger" class="page-container d-none">
+    <img src="./images/english/englishpage5_anger1.png" class="page-img">
+
+    <div class="white-cover-box"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing" alt="Your feeling drawing">
+
+
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;" onclick="savePage5(); showPage('pageEnglish5_anger', 'pageEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageEnglish5_anger', 'finalEnglish'); finalFinish()"></button>
+  </div>
+
+  <!-- English page 5 content-->
+
+  <div id="pageEnglish5_content" class="page-container d-none">
+    <img src="./images/english/englishpage5_content1.png" class="page-img">
+
+    <div class="white-cover-box"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing" alt="Your feeling drawing">
+
+
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;" onclick="savePage5(); showPage('pageEnglish5_content', 'pageEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageEnglish5_content', 'finalEnglish'); finalFinish()"></button>
+  </div>
+
+
+
+  <!-- final email page -->
+  <div id="pageEmail" class="page-container d-none">
+    <img src="./images/english/englishpageemail.jpg" class="page-img">
+    <input type="email" class="user_email" placeholder="Enter your email address">
+    <!-- send email-->
+    <button class="hotspotpage6" style="top:81.8%; left:16.5%;" onclick="sendEmailWithImage(); showPage('pageEmail', 'finalEnglish'); finalFinish()"></button>
+    <!-- cancel-->
+    <button class="hotspotpage6" style="top:81.8%; left:58.3%;" onclick="showPage('pageEmail', englishBrainPage)"></button>
+  </div>
+
+
+
+  <div id="finalEnglish" class="page-container d-none">
+    <img src="./images/english/finalEnglish.jpg" class="page-img">
+  </div>
+
+
+  
+  
+  
+  
+  <!-- Spanish page 2-->
+    <div id="pageSpanish" class="page-container d-none">
+    <img src="./images/spanish/spanish-page2.jpg" class="page-img">
+
+    <!-- This is where the 6 diff hotspots (button clickables will go for page 2) -->
+    <button class="hotspotpage2" style="top:25%; left:15%;"   onclick="setEmotion('amusement'); showPage('pageSpanish', 'pageSpanish3_happy')"></button>
+    <!-- So right here youd add the line above but debug it with the "style" positioning to find right section-->
+    <button class="hotspotpage2" style="top:47%; left:15%;" onclick="setEmotion('fear');       showPage('pageSpanish', 'pageSpanish3_fear')"></button>
+    <button class="hotspotpage2" style="top:70%; left:15%;" onclick="setEmotion('content');    showPage('pageSpanish', 'pageSpanish3_content')"></button>
+    <button class="hotspotpage2" style="top:25%; left:51%;" onclick="setEmotion('suprise');    showPage('pageSpanish', 'pageSpanish3_surprise')"></button>
+    <button class="hotspotpage2" style="top:47%; left:51%;" onclick="setEmotion('sad');        showPage('pageSpanish', 'pageSpanish3_sadness')"></button>
+    <button class="hotspotpage2" style="top:70%; left:51%;" onclick="setEmotion('anger');      showPage('pageSpanish', 'pageSpanish3_anger')"></button>
+
+  </div>
+
+  <!-- Spanish Page 3 happy-->
+  <div id="pageSpanish3_happy" class="page-container d-none">
+    <img src="./images/spanish/spanishpage3_happy.jpg" class="page-img">
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageSpanish3_happy', 'pageSpanish')"></button>
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageSpanish3_happy', 'pageSpanish4_canvas')"></button>
+  </div>
+
+            <!-- Spanish Page 3 fear-->
+<div id="pageSpanish3_fear" class="page-container d-none">
+    <img src="./images/spanish/spanishpage3_fear.jpg" class="page-img">
+    <!-- Go back-->
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageSpanish3_fear', 'pageSpanish')"></button>
+    <!-- Accept-->
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageSpanish3_fear', 'pageSpanish4_canvas')"></button>
+  </div>
+            <!-- Spanish Page 3 surprise-->
+  <div id="pageSpanish3_surprise" class="page-container d-none">
+    <img src="./images/spanish/spanishpage3_surprise.jpg" class="page-img">
+    <!-- Go back-->
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageSpanish3_surprise', 'pageSpanish')"></button>
+    <!-- Accept-->
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageSpanish3_surprise', 'pageSpanish4_canvas')"></button>
+  </div>
+
+              <!-- Spanish Page 3 sad-->
+<div id="pageSpanish3_sadness" class="page-container d-none">
+    <img src="./images/spanish/spanishpage3_sad.jpg" class="page-img">
+    <!-- Go back-->
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageSpanish3_sadness', 'pageSpanish')"></button>
+    <!-- Accept-->
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageSpanish3_sadness', 'pageSpanish4_canvas')"></button>
+  </div>
+
+                <!-- Spanish Page 3 content-->
+<div id="pageSpanish3_content" class="page-container d-none">
+    <img src="./images/spanish/spanishpage3_content.jpg" class="page-img">
+    <!-- Go back-->
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageSpanish3_content', 'pageSpanish')"></button>
+    <!-- Accept-->
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageSpanish3_content', 'pageSpanish4_canvas')"></button>
+  </div>
+
+                  <!-- Spanish Page 3 anger-->
+<div id="pageSpanish3_anger" class="page-container d-none">
+    <img src="./images/spanish/spanishpage3_anger.jpg" class="page-img">
+    <!-- Go back-->
+    <button class="hotspotpage3" style="top:83.5%; left:19%;" onclick="showPage('pageSpanish3_anger', 'pageSpanish')"></button>
+    <!-- Accept-->
+    <button class="hotspotpage3" style="top:83.5%; left:55%;" onclick="showPage('pageSpanish3_anger', 'pageSpanish4_canvas')"></button>
+  </div>
+
+  
+  
+  
+  <!-- Spanish Page 4 canvas-->
+
+  <div id="pageSpanish4_canvas" class="page-container d-none">
+    <img src="./images/spanish/spanishpage4_canvas.jpg" class="page-img">
+
+    <!-- drawing area -->
+    <div id="bodyWrapSpanish"
+        style="position:absolute; left:100px; top:565px; width:830px; height:1140px; z-index:5; background: white;">
+      <!-- base body image -->
+      <img id="bodyImgSpanish" src="./images/body.png"
+          style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
+      <!-- canvas we actually draw on -->
+      <canvas id="drawSpanish"
+              style="position:absolute; inset:0; width:100%; height:100%;"></canvas>
+    </div>
+
+    <!-- color buttons on the right (adjust top/left % to match your art) -->
+  <button class="color-dot" data-color="#c62828" data-color-key="red"       style="top:570px; right:68px;"></button>
+  <button class="color-dot" data-color="#f57c00" data-color-key="orange"    style="top:729px; right:68px;"></button>
+  <button class="color-dot" data-color="#fbc02d" data-color-key="yellow"    style="top:888px; right:68px;"></button>
+  <button class="color-dot" data-color="#7cb342" data-color-key="green"     style="top:1049px; right:68px;"></button>
+  <button class="color-dot" data-color="#4fc3f7" data-color-key="lightBlue" style="top:1205px; right:68px;"></button>
+  <button class="color-dot" data-color="#3949ab" data-color-key="deepBlue"  style="top:1365px; right:68px;"></button>
+  <button class="color-dot" data-color="#7e57c2" data-color-key="purple"    style="top:1525px; right:68px;"></button>
+  <button class="color-dot" data-color="#db33af" data-color-key="magenta"   style="top:1683px; right:68px;"></button>
+
+
+  <!-- Clear drawing -->
+<button
+  class="hotspotBorrar"
+  style="top:90.5%; left:13%; width:28%; height:6.5%;"
+  onclick="clearDrawing()"
+></button>
+    <!-- Accept (save + go home) -->
+    <button
+      class="hotspotpage4"
+      style="top:90.5%; left:46.5%; width:28%; height:6.5%"
+      onclick="saveAndGo()"
+      >
+    </button>
+  </div>
+
+  <div id="pagespanishsendtobrain" class="page-container d-none">
+    <img src="./images/spanish/spanishsendtobrainpage.jpg" class="page-img">
+
+    <img class="tableBannerBrain feelings-drawing1" alt="Your feeling drawing">
+
+
+    <div class="white-cover-box"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <!-- VOLVER (left button) -->
+<button
+  class="hotspotNav"
+  style="top:90.5%; left:10%; width:340px; height:126px;"
+  onclick="showPage('pagespanishsendtobrain', 'pageSpanish4_canvas')"
+></button>
+
+<!-- MANDA AL CEREBRO (right button) -->
+<button
+  class="hotspotNav"
+  style="top:89.5%; left:52%; width:450px; height:160px;"
+  onclick="sendToBrainThenLookUp('es')"
+></button>
+  </div>
+
+  <!-- NEW: Spanish Look Up page -->
+<div id="pageSpanish_lookUp" class="page-container d-none">
+  <img src="./images/spanish/spanishlookup.jpg" class="page-img">
+
+  <div class="lookUpArrow">
+  <lottie-player
+    src="./lottie/arrow.json"
+    background="transparent"
+    speed="1"
+    loop
+    autoplay
+  ></lottie-player>
+</div>
+
+  <!-- CONTINUAR hotspot (invisible) -->
+  <button
+    class="hotspotContinue"
+    style="top:88.5%; left:33%; width:34%; height:7.5%;"
+    onclick="continueAfterLookUp('es')"
+  ></button>
+</div>
+
+  <!-- Spanish page 5 happy-->
+  <div id="pageSpanish5_happy" class="page-container d-none">
+    <img src="./images/spanish/spanishpage5_happy1.png" class="page-img">
+  
+    <div class="white-cover-box"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing" alt="Your feeling drawing">
+  
+  
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;"
+      onclick="savePage5(); showPage('pageSpanish5_happy', 'pageSpanishEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageSpanish5_happy', 'finalSpanish');finalFinish()"></button>
+  
+    <!-- Sad page 5-->
+  </div>
+  
+  <div id="pageSpanish5_sad" class="page-container d-none">
+    <img src="./images/spanish/spanishpage5_sad1.png" class="page-img">
+  
+    <div class="white-cover-box spanishfear"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing spanishsad" alt="Your feeling drawing">
+  
+  
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;"
+      onclick="savePage5(); showPage('pageSpanish5_sad', 'pageSpanishEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageSpanish5_sad', 'finalSpanish');finalFinish()"></button>
+  </div>
+  <!-- Spanish page 5 surprise-->
+  
+  <div id="pageSpanish5_suprise" class="page-container d-none">
+    <img src="./images/spanish/spanishpage5_surprise1.png" class="page-img">
+  
+    <div class="white-cover-box"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing spanishsuprise " alt="Your feeling drawing">
+  
+  
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;"
+      onclick="savePage5(); showPage('pageSpanish5_suprise', 'pageSpanishEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageSpanish5_suprise', 'finalSpanish');finalFinish()"></button>
+  </div>
+  <!-- Spanish page 5 fear-->
+  
+  <div id="pageSpanish5_fear" class="page-container d-none">
+    <img src="./images/spanish/spanishpage5_fear1.png" class="page-img">
+  
+    <div class="white-cover-box spanishfear"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing spanishfear" alt="Your feeling drawing">
+  
+  
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;"
+      onclick="savePage5(); showPage('pageSpanish5_fear', 'pageSpanishEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageSpanish5_fear', 'finalSpanish');finalFinish()"></button>
+  </div>
+
+
+  <!-- Spanish page 5 anger-->
+  <div id="pageSpanish5_anger" class="page-container d-none">
+    <img src="./images/spanish/spanishpage5_anger1.png" class="page-img">
+  
+    <div class="white-cover-box spanishfear"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing spanishanger" alt="Your feeling drawing">
+  
+  
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;"
+      onclick="savePage5(); showPage('pageSpanish5_anger', 'pageSpanishEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageSpanish5_anger', 'finalSpanish'); finalFinish()"></button>
+  </div>
+  
+  <!-- Spanish page 5 content-->
+  
+  <div id="pageSpanish5_content" class="page-container d-none">
+    <img src="./images/spanish/spanishpage5_content1.png" class="page-img">
+  
+    <div class="white-cover-box spanishfear"></div>
+    <!-- grabing the img from local storage and converting from base64 to img -->
+    <img class="tableBanner feelings-drawing spanishcontent" alt="Your feeling drawing">
+  
+    <!-- send email-->
+    <button class="hotspotpage5" style="top:88.5%; left:8.5%;"
+      onclick="savePage5(); showPage('pageSpanish5_content', 'pageSpanishEmail')"></button>
+    <!-- finish-->
+    <button class="hotspotpage5v2" style="top:88.5%; left:63%;" onclick="showPage('pageSpanish5_content', 'finalSpanish'); finalFinish()"></button>
+  </div>
+
+
+
+    <!-- final email page -->
+  <div id="pageSpanishEmail" class="page-container d-none">
+    <img src="./images/spanish/spanishpageemail.jpg" class="page-img">
+    <input type="email" class="user_email" placeholder="Ingrese su correo">
+    <!-- send email-->
+    <button class="hotspotpage6" style="top:81.8%; left:16.5%;" onclick="sendEmailWithImage(); showPage('pageSpanishEmail', 'finalSpanish'); finalFinish()"></button>
+    <!-- cancel-->
+    <button class="hotspotpage6" style="top:81.8%; left:58.3%;" onclick="showPage('pageSpanishEmail', spanishBrainPage)"></button>
+  </div>
+
+  <div id="finalSpanish" class="page-container d-none">
+    <img src="./images/spanish/finalSpanish.jpg" class="page-img">
+  </div>
+
+
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
+    integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
+    integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <script src="./testing.js"></script>
+
+
+
+
+</body>
+
+</html>
+
+
+
+
+
